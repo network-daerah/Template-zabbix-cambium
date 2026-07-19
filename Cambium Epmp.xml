@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<zabbix_export>
+    <version>7.0</version>
+    <template_groups>
+        <template_group>
+            <uuid>e0f048110d9543029fd30c1a24a3cf2a</uuid>
+            <name>Cambium</name>
+        </template_group>
+    </template_groups>
+    <templates>
+        <template>
+            <uuid>7b04f39f6ead4e87a73ad48813e37371</uuid>
+            <template>Cambium Force 300-25</template>
+            <name>Cambium Force 300-25</name>
+            <templates>
+                <template>
+                    <name>Network Generic Device by SNMP</name>
+                </template>
+            </templates>
+            <groups>
+                <group>
+                    <name>Cambium</name>
+                </group>
+            </groups>
+            <items>
+                <item>
+                    <uuid>96ce1c5d265940d3b60574fcb55f2d3a</uuid>
+                    <name>Channel Width</name>
+                    <type>SNMP_AGENT</type>
+                    <snmp_oid>1.3.6.1.4.1.17713.21.1.2.14.0</snmp_oid>
+                    <key>channel.widt</key>
+                </item>
+                <item>
+                    <uuid>b48e169e12284ad196c4a4d41a4cf113</uuid>
+                    <name>Channel Frequency</name>
+                    <type>SNMP_AGENT</type>
+                    <snmp_oid>1.3.6.1.4.1.17713.21.1.1.2.0</snmp_oid>
+                    <key>frequency</key>
+                </item>
+                <item>
+                    <uuid>0dca94284d3a49baa6965fb60fdf399d</uuid>
+                    <name>LAN RX Bytes</name>
+                    <type>SNMP_AGENT</type>
+                    <snmp_oid>1.3.6.1.2.1.2.2.1.10.1</snmp_oid>
+                    <key>lan.rx</key>
+                    <delay>30s</delay>
+                    <units>Mb</units>
+                    <triggers>
+                        <trigger>
+                            <uuid>9cb9e172f0e840f9a2dcd1ca5b3db005</uuid>
+                            <expression>last(/Cambium Force 300-25/lan.rx)=0</expression>
+                            <name>LAN RX Down</name>
+                            <priority>HIGH</priority>
+                        </trigger>
+                    </triggers>
+                </item>
+                <item>
+                    <uuid>244bf93b4a804b8eb885aecf9390911a</uuid>
+                    <name>LAN TX Bytes</name>
+                    <type>SNMP_AGENT</type>
+                    <snmp_oid>1.3.6.1.2.1.2.2.1.16.1</snmp_oid>
+                    <key>lan.tx</key>
+                    <delay>30s</delay>
+                    <units>Mb</units>
+                    <triggers>
+                        <trigger>
+                            <uuid>4e461d0e8e4e4618ba7f049e71e172a4</uuid>
+                            <expression>last(/Cambium Force 300-25/lan.tx)=0</expression>
+                            <name>LAN TX Down</name>
+                            <priority>HIGH</priority>
+                        </trigger>
+                    </triggers>
+                </item>
+                <item>
+                    <uuid>f185751354964dddada97765f5e77f3d</uuid>
+                    <name>Link Status</name>
+                    <type>SNMP_AGENT</type>
+                    <snmp_oid>1.3.6.1.4.1.17713.21.1.2.30.1.11.1</snmp_oid>
+                    <key>link.status</key>
+                    <delay>30s</delay>
+                    <value_type>FLOAT</value_type>
+                    <triggers>
+                        <trigger>
+                            <uuid>76c97fc351fc448e83ea819fe1450167</uuid>
+                            <expression>last(/Cambium Force 300-25/link.status)=0</expression>
+                            <name>Link Status</name>
+                            <priority>HIGH</priority>
+                        </trigger>
+                    </triggers>
+                </item>
+                <item>
+                    <uuid>8017901ddd314061aac64de4e8e3210b</uuid>
+                    <name>MCS</name>
+                    <type>SNMP_AGENT</type>
+                    <snmp_oid>1.3.6.1.2.1.1.3.0</snmp_oid>
+                    <key>mcs</key>
+                </item>
+                <item>
+                    <uuid>aa81bb2698be4625b647c5b2cec2b57f</uuid>
+                    <name>RSSI Chain 1</name>
+                    <type>SNMP_AGENT</type>
+                    <snmp_oid>1.3.6.1.4.1.17713.21.1.2.25.0</snmp_oid>
+                    <key>rssi.chain1</key>
+                    <delay>30s</delay>
+                    <value_type>FLOAT</value_type>
+                    <units>dBm</units>
+                    <triggers>
+                        <trigger>
+                            <uuid>ff3944b85f2046ecbc03d734373360da</uuid>
+                            <expression>last(/Cambium Force 300-25/rssi.chain1)&lt;={$RSSI_DOWN}</expression>
+                            <recovery_mode>RECOVERY_EXPRESSION</recovery_mode>
+                            <recovery_expression>last(/Cambium Force 300-25/rssi.chain1)&gt;={$RSSI_UP}</recovery_expression>
+                            <name>RSSI Chain 1 DOWN - {HOST.NAME}</name>
+                            <priority>HIGH</priority>
+                        </trigger>
+                    </triggers>
+                </item>
+                <item>
+                    <uuid>3ce115e30d694d6291d2de7cd21e4199</uuid>
+                    <name>SNR</name>
+                    <type>SNMP_AGENT</type>
+                    <snmp_oid>1.3.6.1.4.1.17713.21.1.2.5.0</snmp_oid>
+                    <key>snr</key>
+                    <delay>30s</delay>
+                    <units>dBm</units>
+                </item>
+                <item>
+                    <uuid>0bc39bf206594dd9971629b1f3c28939</uuid>
+                    <name>Wireless RX Bytes</name>
+                    <type>SNMP_AGENT</type>
+                    <snmp_oid>1.3.6.1.2.1.2.2.1.10.2</snmp_oid>
+                    <key>wireless.rx</key>
+                    <delay>30s</delay>
+                    <units>B</units>
+                </item>
+                <item>
+                    <uuid>43084766a6bc44c494a1d3a2cfa3ba09</uuid>
+                    <name>Wireless TX Bytes</name>
+                    <type>SNMP_AGENT</type>
+                    <snmp_oid>1.3.6.1.2.1.2.2.1.16.2</snmp_oid>
+                    <key>wireless.tx</key>
+                    <delay>30s</delay>
+                    <units>B</units>
+                </item>
+            </items>
+            <macros>
+                <macro>
+                    <macro>{$RSSI_DOWN}</macro>
+                    <value>-87</value>
+                    <description>Threshold down</description>
+                </macro>
+                <macro>
+                    <macro>{$RSSI_UP}</macro>
+                    <value>-81</value>
+                    <description>Threshold recovery/up</description>
+                </macro>
+            </macros>
+        </template>
+    </templates>
+</zabbix_export>
